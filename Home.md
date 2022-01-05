@@ -3,13 +3,14 @@ Auto-Deletion of Expired Data
 VDMS 2.1 introduced the concept of data expiration in which database entries could include a property that indicated a timestamp at which this data no longer needed to be stored. This implementation was active deletion in which a user was required to perform a query via a client connection to invoke this expiration query. While this is preferred by some users, some users have no need of expired data and would prefer for the data to automatically be deleted. Autodeletion of expired data is enabled by modifying the config-vdms.json file that is found in the same directory as the vdms server executable to include the field autodelete_interval_s. This parameter indicates the interval at which expired data is purged from the database.
 
 Original config-vdms.json
-
+''''
 {
     "port": 55555,
     "max_simultaneous_clients": 100,
     "db_root_path": "db",
     "more-info": "github.com/IntelLabs/vdms"
 }
+''''
 
 
 Auto-Deletion config-vdms.json
