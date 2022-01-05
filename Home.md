@@ -13,15 +13,15 @@ Original config-vdms.json
 
 
 Auto-Deletion config-vdms.json
-{
-    "port": 55555,
-    "max_simultaneous_clients": 100,
-    "db_root_path": "db",
-    "more-info": "github.com/IntelLabs/vdms",
-
-    "autodelete_interval_s" : 20
-
-}
+{\\
+    "port": 55555,\\
+    "max_simultaneous_clients": 100,\\
+    "db_root_path": "db",\\
+    "more-info": "github.com/IntelLabs/vdms",\\
+\\
+    "autodelete_interval_s" : 20\\
+\\
+}\\
 With this configuration, expired data is removed from the database every 20 seconds.
 
 
