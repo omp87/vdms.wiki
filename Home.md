@@ -29,7 +29,7 @@ The autodeletion feature utilizes a new VDMS command DeleteExpired, that removes
 
 ### Json entry
 
-{"DeleteExpired": {"results": {"list": ["_expiration"]}}}]\
+[{"DeleteExpired": {"results": {"list": ["_expiration"]}}}]
 
 ### Python code
 
@@ -42,7 +42,7 @@ deleteExpired = {}\
 deleteExpired["results"] = results\
 query = {}\
 query["DeleteExpired"] = deleteExpired\
-res, arr = db.query([query])\
+res, arr = db.query([query])
 
 # Auto Auto-Deletion
 A new feature  enabled by VDMS allows for all ingested data to have a set expiration duration. This removes the requirement that a programmer specify the expiration duration for every database entry. However, a programmer can modify this default expiration duration by explicitly providing a "_expiration" property for an entry. To enable the autu auto-deletion feature, it is necessary to modify the config-vdms.json file to add the "expiration_time" field that corresponds to the default expiration duration value in seconds.
