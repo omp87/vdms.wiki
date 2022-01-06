@@ -27,11 +27,11 @@ With this configuration, expired data is removed from the database every 20 seco
 
 The autodeletion feature utilizes a new VDMS command DeleteExpired, that removes all database entries from the database that have an expiration timestamp in the past. To improve performance of removing expired data, a special priority queue is created to store pointers to all of the new database entries with an expiration time. This ensures an exhaustive search isn't needed to examine every entry with an expiration time.  The following command.
 
-### Json entry\
+### Json entry
 
 {"DeleteExpired": {"results": {"list": ["_expiration"]}}}]\
 
-### Python code\
+### Python code
 
 db = vdms.vdms()\
 db.connect()\
