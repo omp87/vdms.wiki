@@ -64,7 +64,7 @@ A new feature  enabled by VDMS allows for all ingested data to have a set expira
     "more-info": "github.com/IntelLabs/vdms",\
     "autodelete_interval_s" : 20\
 \
-\    "expiration_time" : 3600
+    "expiration_time" : 3600\
 \
 }\
 With this configuration, every new database entry will automatically be deleted after an hour (60 seconds * 60 minutes).
