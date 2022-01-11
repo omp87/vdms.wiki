@@ -93,21 +93,21 @@ After connecting to the shared memory and messages, the handler process enters a
 
 The handler process is capable of supporting multiple custom functions using the parameter “custom_function_type”. The code bock can check for each of the custom function types and perform the image manipulation steps. With the provided example, the image is converted to HSV color space and then the function inRange performs color thresholding. After the manipulation steps are completed, the modified image is placed in shared memory and a message is sent to the vdms server process indicating the operation has completed.
 
-            if(vcl_op.get("custom_function_type", 0).asString() == "hsv_threshold")\
-                { \
-                    cv::cvtColor(*in_image, *in_image, cv::COLOR_RGB2HSV);\
-                    cv::inRange(*in_image, cv::Scalar(vcl_op.get("h0", -1).asInt(), vcl_op.get("s0", -1).asInt(), vcl_op.get("v0", -1).asInt()), cv::Scalar(vcl_op.get("h1", -1).asInt(),vcl_op.get("s1", -1).asInt(),vcl_op.get("v1", -1).asInt()), *in_image);\
+            if(vcl_op.get("custom_function_type", 0).asString() == "hsv_threshold")
+                { 
+                    cv::cvtColor(*in_image, *in_image, cv::COLOR_RGB2HSV);
+                    cv::inRange(*in_image, cv::Scalar(vcl_op.get("h0", -1).asInt(), vcl_op.get("s0", -1).asInt(), vcl_op.get("v0", -1).asInt()), cv::Scalar(vcl_op.get("h1", -1).asInt(),vcl_op.get("s1", -1).asInt(),vcl_op.get("v1", -1).asInt()), *in_image);
 
-                    size_t in_image_size = in_image->total() * in_image->elemSize();\
-                    memcpy(&(image_buffer[0]), &(in_image->data[0]), in_image_size);\
+                    size_t in_image_size = in_image->total() * in_image->elemSize();
+                    memcpy(&(image_buffer[0]), &(in_image->data[0]), in_image_size);
 
-                    //Send Response back to host\
-                    message_ctl_remote_host.message_type = (long) vcl_message_type::VCL_MESSAGE_DATA;\
-                    message_ctl_remote_host.data_rows = in_image->rows;\
-                    message_ctl_remote_host.data_cols = in_image->cols;\
-                    message_ctl_remote_host.data_type = in_image->type();\
-                    message_ctl_remote_host.data_image_size = in_image_size;\
-                    message_ctl_remote_host.data_json_size = 0;\
+                    //Send Response back to host
+                    message_ctl_remote_host.message_type = (long) vcl_message_type::VCL_MESSAGE_DATA;
+                    message_ctl_remote_host.data_rows = in_image->rows;
+                    message_ctl_remote_host.data_cols = in_image->cols;
+                    message_ctl_remote_host.data_type = in_image->type();
+                    message_ctl_remote_host.data_image_size = in_image_size;
+                    message_ctl_remote_host.data_json_size = 0;
 
 
 ## Client Code
@@ -124,7 +124,7 @@ operation["s0"] = 250\
 operation["v0"] = 175\
 operation["h1"] = 20\
 operation["s1"] = 255\
-operation["v1"] = 185\
+operation["v1"] = 185
 
 operations.append(operation)\
-addImage["operations"] = operations\
+addImage["operations"] = operations
