@@ -113,3 +113,18 @@ The handler process is capable of supporting multiple custom functions using the
 ## Client Code
 Ultimately, the client code must invoke the custom VCL manipulation which require passing the manipulation operation name, the image, and required operands. To enable the handler process to accept arbitrary operands, only a check to examine correct JSON formatting Is performed on the VDMS query and no check is performed to ensure the operands required for the custom function are present. If the operands are not present, the custom function will provide an assertion and the image will not be manipulated.
 The file etc/sample_query_sample_query.py provides a script that invokes the custom function discussed in the previous section. Notice the variable “type” is set to “custom, the variable “custom_function_type” is set to “hsv_threshold” and all of the required operands (h0, h1, s0, s1, v0, v1) are specified and passed into the query.
+
+
+operations = []\
+operation = {}\
+operation["type"] = "custom"\
+operation["custom_function_type"] = "hsv_threshold"\
+operation["h0"] = 10\
+operation["s0"] = 250\
+operation["v0"] = 175\
+operation["h1"] = 20\
+operation["s1"] = 255\
+operation["v1"] = 185\
+
+operations.append(operation)\
+addImage["operations"] = operations\
